@@ -4,83 +4,71 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff9bb5">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="小窝">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>我们的小窝</title>
-<meta name="claude:search" content="情侣小窝应用，包含碎碎念信件、共享相册、共同待办、申请与同意、只有真心话的互动游戏，可安装到手机桌面。">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(#fff7ef,#fdeef4);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;color:#5a4650;overflow-x:hidden}
-#app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 104px}
-header{text-align:center;font-size:20px;font-weight:700;color:#e8738f;padding:8px 0}
+body{margin:0;min-height:100vh;background:linear-gradient(#fff7ef,#fdeef4);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#5a4650}
+#app{max-width:460px;margin:0 auto;padding:16px 14px 110px}
+h2,h3{margin:6px 0}h2{color:#e8738f}
 .card{background:#fff;border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 6px 18px #f0c9d8aa;animation:pop .45s ease both}
-h2{margin:6px 0;color:#e8738f}h3{margin:0 0 8px;font-size:16px}
-.muted{color:#b09aa2;font-size:13px}
-.row{display:flex;gap:8px;align-items:center}
-.wrap{flex-wrap:wrap}
-.grow{flex:1;min-width:0;word-wrap:break-word}
-.big{font-size:56px;font-weight:800;color:#ff7a9a;text-align:center;line-height:1.1}
-button{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:#ff9bb5;color:#fff;box-shadow:0 4px 0 #e97a9a;cursor:pointer;transition:transform .1s,box-shadow .1s;white-space:nowrap}
+.muted{color:#b09aa2;font-size:13px}.row{display:flex;gap:8px;align-items:center}.grow{flex:1;min-width:0;word-wrap:break-word}.r{text-align:right}
+.txt{white-space:pre-wrap;line-height:1.7;margin:10px 0 0}
+.big{font-size:44px;text-align:center}
+button{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:#ff9bb5;color:#fff;box-shadow:0 4px 0 #e97a9a;cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #e97a9a}
 button.soft{background:#ffe9a8;color:#7a5a20;box-shadow:0 4px 0 #e8c76a}
-button.ghostbtn{background:#fff;color:#b09aa2;box-shadow:0 3px 0 #f2d5de;padding:6px 10px;font-size:12px}
+button.ghost{background:#fff;color:#b09aa2;box-shadow:0 3px 0 #f2d5de;padding:6px 10px;font-size:12px}
 button.mood{background:#fff;color:#5a4650;box-shadow:0 3px 0 #f2d5de;padding:6px 10px;font-size:18px}
 button.mood.on{background:#ffe2ec;box-shadow:0 3px 0 #ffb8cc}
-textarea,input,select{font:inherit;width:100%;border:2px solid #ffe0ea;border-radius:18px;padding:11px;background:#fffafc;color:#5a4650;outline:none}
-textarea:focus,input:focus{border-color:#ffb3c8}
+input,textarea,select{font:inherit;width:100%;border:2px solid #ffe0ea;border-radius:18px;padding:11px;background:#fffafc;color:#5a4650;outline:none}
 select{width:auto;border-radius:999px;padding:8px 12px;font-size:13px}
-.av{width:68px;height:68px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 4px 10px #e9c3d044;flex:0 0 auto}
+.av{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:30px;background:#ffe2c7;flex:0 0 auto}
 .av.sm{width:40px;height:40px;font-size:22px}
-.pickbtn{background:#fff;color:#5a4650;box-shadow:0 6px 0 #f2d5de;border-radius:24px;padding:16px;text-align:center;line-height:1.6}
-.pickbtn:hover{transform:translateY(-4px)}
-.bob{animation:bob 2.4s ease-in-out infinite}
-.beat{animation:beat 1.8s ease-in-out infinite}
-.pop{animation:pop .5s ease both}
-.flip{animation:flip .6s ease both}
-.fly{animation:fly .5s ease both}
-.burst{display:inline-block;font-size:24px;animation:burst .9s ease forwards;pointer-events:none}
-.dot{width:10px;height:10px;border-radius:50%;background:#ff7a9a;display:inline-block;flex:0 0 auto}
-.tag{font-size:11px;background:#ffe2ec;color:#e8738f;padding:3px 8px;border-radius:999px;white-space:nowrap;cursor:pointer}
-.tag.lock{background:#f3ecef;color:#9a8288;cursor:default}
-.pill{font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.quote{background:#fff8fb;border:2px dashed #ffc1d6;border-radius:20px;padding:18px;margin:12px 0}
-.quote p{font-size:19px;line-height:1.75;margin:8px 0 0}
-.check{width:24px;height:24px;border-radius:8px;border:2px solid #ffb3c8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;font-size:14px;color:#fff}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid #ffb3c8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;color:#fff}
 .check.on{background:#ff9bb5;border-color:#ff9bb5}
-.todo.done .grow{text-decoration:line-through;color:#b09aa2}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.photos .cell{position:relative}
-.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
-.photos .tag{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.85)}
-.photos .cap{font-size:11px;color:#8a7078;margin-top:4px;word-break:break-all}
+.done .grow{text-decoration:line-through;color:#b09aa2}
+.item{padding:10px 0;border-bottom:1px solid #fbe6ee}
+.tag{font-size:11px;background:#ffe2ec;color:#e8738f;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.quote{background:#fff8fb;border:2px dashed #ffc1d6;border-radius:20px;padding:18px;margin:12px 0;font-size:19px;line-height:1.75;animation:flip .6s ease both}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.fly{animation:fly .5s ease both}
+.burst{display:inline-block;font-size:24px;animation:burst .9s ease forwards}
 nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:440px;display:flex;background:#fff;border-radius:999px;box-shadow:0 8px 22px #f0c9d8cc;padding:5px}
-nav button{flex:1;background:none;color:#b09aa2;box-shadow:none;border-radius:999px;padding:6px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+nav button{flex:1;background:none;color:#b09aa2;box-shadow:none;padding:6px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:999px}
 nav button .ic{font-size:18px}
 nav button.on{background:#ffe2ec;color:#e8738f;font-weight:700}
-nav .badge{position:absolute;top:2px;right:10px;background:#ff5f7e;color:#fff;font-size:10px;border-radius:999px;padding:0 5px;min-width:16px}
-.deco span{position:fixed;bottom:-40px;font-size:18px;opacity:.35;pointer-events:none;animation:float 12s linear infinite}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-90px);background:#5a4650;color:#fff;padding:10px 16px;border-radius:999px;transition:transform .3s;z-index:9;max-width:90%;font-size:14px}
+#toast.show{transform:translateX(-50%) translateY(0)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
 @keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
 @keyframes flip{0%{transform:rotateX(-90deg);opacity:0}100%{transform:rotateX(0);opacity:1}}
-@keyframes fly{0%{transform:translate(-20px,20px) rotate(-2deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fly{0%{transform:translate(-20px,20px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes burst{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.4) translateY(-26px);opacity:0}}
-@keyframes float{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-110vh) rotate(25deg)}}
 </style>
 </head>
 <body>
-<div class="deco"><span style="left:6%">💗</span><span style="left:30%;animation-delay:4s">🌸</span><span style="left:58%;animation-delay:8s">✨</span><span style="left:84%;animation-delay:2s">💕</span></div>
-<div id="app">
-  <header id="title">我们的小窝</header>
-  <main id="main"></main>
-</div>
+<div id="app"></div>
 <nav id="nav"></nav>
+<div id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="api.js"></script>
 <script>
-const K = 'couple-app-v3';
-const A = {bear:{e:'🐻', n:'小熊', bg:'#ffe2c7'}, bunny:{e:'🐰', n:'小兔', bg:'#ffd6e8'}};
+const A = ['🐻','🐰','🐱','🦊','🐼','🐨','🐯','🐸'];
+const animal = id => A[[...String(id)].reduce((s, c) => s + c.charCodeAt(0), 0) % A.length];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const ago = ts => {
+  const m = Math.floor((Date.now() - new Date(ts)) / 6e4);
+  if (m < 1) return '刚刚';
+  if (m < 60) return m + ' 分钟前';
+  const h = Math.floor(m / 60);
+  return h < 24 ? h + ' 小时前' : Math.floor(h / 24) + ' 天前';
+};
+const STATUS = {pending:['待处理','#fff1c9','#8a6a1c'], ok:['已同意','#d9f5e4','#2f7a52'], no:['已拒绝','#f3ecef','#9a8288'], done:['已完成','#ffe2ec','#e8738f']};
 const QS = [
   '你第一次对我心动是什么时候？', '你觉得我身上最让你安心的一点是什么？',
   '如果明天什么都不用做，你最想和我一起做什么？', '最近有没有一件事你没告诉我，但其实想说？',
@@ -89,252 +77,229 @@ const QS = [
   '你最喜欢我的哪个小习惯？', '你现在最想被我怎样哄？',
   '说一件你觉得我不知道、但其实很在意的事。', '你小时候最想成为什么样的人？'
 ];
-const STATUS = {pending:['待处理','#fff1c9','#8a6a1c'], ok:['已同意','#d9f5e4','#2f7a52'], no:['已拒绝','#f3ecef','#9a8288'], done:['已完成','#ffe2ec','#e8738f']};
+const TABS = [['notes','💌','碎碎念'], ['todos','✅','待办'], ['reqs','🙏','申请'], ['truth','💬','真心话'], ['me','⚙️','我的']];
 
-const S = {me: null, start: '', notes: [], photos: [], todos: [], reqs: [], qi: 0, turn: 'bear'};
-let tab = 'home', mood = '☀️', flash = null;
+let ME = null, CID = null, INV = '', D = {notes:[], todos:[], reqs:[]};
+let tab = 'notes', mood = '☀️', flash = null, subbed = false, qi = Math.floor(Math.random() * QS.length);
 
-try { Object.assign(S, JSON.parse(localStorage.getItem(K)) || {}); } catch (e) {}
-function save() { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { alert('存储空间不足，请清理一些照片'); } }
-const uid = () => Math.random().toString(36).slice(2, 9);
-const other = () => S.me === 'bear' ? 'bunny' : 'bear';
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const go = t => { tab = t; render(); };
-const seen = it => it.vis === 'both' || it.by === S.me;   // 仅自己的内容只有作者能看到
-const mine = it => it.by === S.me;
-const pendingIn = () => S.reqs.filter(r => r.by !== S.me && r.st === 'pending').length;
-function ago(ts) {
-  const m = Math.floor((Date.now() - ts) / 6e4);
-  if (m < 1) return '刚刚';
-  if (m < 60) return m + ' 分钟前';
-  const h = Math.floor(m / 60);
-  return h < 24 ? h + ' 小时前' : Math.floor(h / 24) + ' 天前';
+function toast(t) {
+  const el = $('toast');
+  el.textContent = t;
+  el.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove('show'), 2400);
 }
+async function run(fn) {
+  try { await fn(); } catch (e) { toast(e.message || '出错了，请稍后再试'); }
+}
+function go(t) { tab = t; render(); }
 
-function pick(a) { S.me = a; save(); render(); }
-function switchMe() { S.me = other(); save(); render(); }
-function setStart(v) { S.start = v; save(); render(); }
-function resetAll() {
-  Object.assign(S, {me: null, start: '', notes: [], photos: [], todos: [], reqs: [], qi: 0, turn: 'bear'});
-  tab = 'home'; save(); render();
+/* ---------- 登录与配对 ---------- */
+function renderLogin() {
+  $('app').innerHTML = `<div class="card" style="text-align:center">
+    <div class="row" style="justify-content:center"><span class="av bob">🐻</span><span class="av bob" style="animation-delay:.5s">🐰</span></div>
+    <h2>我们的小窝</h2><p class="muted">输入邮箱，我们发一封登录链接给你</p>
+    <input id="em" type="email" placeholder="你的邮箱">
+    <div style="margin-top:12px"><button onclick="sendLink()">发送登录链接 ✉️</button></div></div>`;
+  $('nav').innerHTML = '';
 }
-function days() {
-  const t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  const [y, m, d] = S.start.split('-').map(Number);
-  return Math.round((today - new Date(y, m - 1, d)) / 864e5) + 1;
+async function sendLink() {
+  const e = $('em').value.trim();
+  if (!e) return toast('请先输入邮箱');
+  await run(async () => {
+    await api.signIn(e);
+    $('app').innerHTML = `<div class="card" style="text-align:center"><div class="big bob">📬</div>
+      <p>登录链接已发送到 ${esc(e)}</p>
+      <p class="muted">请在<b>这台设备的浏览器</b>里打开邮件中的链接。收不到的话看看垃圾邮件。</p></div>`;
+  });
 }
-function toggleVis(kind, id) {
-  const it = S[kind].find(x => x.id === id);
-  if (it && mine(it)) { it.vis = it.vis === 'both' ? 'me' : 'both'; save(); render(); }
+function renderPair() {
+  $('app').innerHTML = `<div class="card" style="text-align:center">
+    <div class="row" style="justify-content:center"><span class="av bob">🐻</span><span class="av bob" style="animation-delay:.5s">🐰</span></div>
+    <h3>还没有小窝</h3>
+    <p class="muted">创建一个新的小窝，把邀请码发给 TA；或者输入 TA 给你的邀请码加入。</p>
+    <button onclick="createSpace()">创建小窝 🏡</button></div>
+    <div class="card"><h3>输入邀请码加入</h3>
+    <div class="row"><input id="jc" placeholder="邀请码"><button onclick="joinSpace()">加入</button></div></div>
+    <div style="text-align:center"><button class="ghost" onclick="signOut()">退出登录</button></div>`;
+  $('nav').innerHTML = '';
 }
-function visTag(kind, it) {
-  const label = it.vis === 'both' ? '双方' : '仅自己';
-  return mine(it) ? `<span class="tag" onclick="toggleVis('${kind}','${it.id}')">${label}</span>`
-                  : `<span class="tag lock">${label}</span>`;
+async function createSpace() { await run(async () => { await api.createCouple(); await init(); }); }
+async function joinSpace() {
+  const c = $('jc').value.trim();
+  if (!c) return toast('请输入邀请码');
+  await run(async () => { await api.joinCouple(c); await init(); });
 }
-function delItem(kind, id) {
-  S[kind] = S[kind].filter(x => !(x.id === id && mine(x)));
-  save(); render();
-}
+async function signOut() { await api.signOut(); location.reload(); }
 
-/* ---------- 首页 ---------- */
-function homeView() {
-  if (!S.me) {
-    return `<div class="card" style="text-align:center">
-      <h2>你是谁呀？</h2><p class="muted">选一只小动物，另一只就是你的 TA</p>
-      <div class="row" style="justify-content:center;gap:14px;margin-top:14px">
-        <button class="pickbtn" onclick="pick('bear')"><span class="av bob" style="background:${A.bear.bg}">🐻</span><br>小熊</button>
-        <button class="pickbtn" onclick="pick('bunny')"><span class="av bob" style="background:${A.bunny.bg};animation-delay:.5s">🐰</span><br>小兔</button>
-      </div></div>`;
+/* ---------- 数据加载 ---------- */
+async function loadAll() {
+  const [notes, todos, reqs] = await Promise.all([
+    api.listNotes(CID), api.listTodos(CID), api.listRequests(CID)
+  ]);
+  D = {notes, todos, reqs};
+  for (const n of notes) {
+    if (n.author !== ME.id && !n.read_by.includes(ME.id)) await api.markNoteRead(n);
   }
-  const latest = S.notes[0];
-  const top = S.start
-    ? `<p class="muted">我们在一起的第</p><div class="big beat">${days()}</div><p class="muted">天</p>`
-    : `<p>告诉我们在一起的日子吧 💕</p><input type="date" onchange="setStart(this.value)">`;
-  const pend = pendingIn();
-  return `<div class="card" style="text-align:center">
-      <div class="row" style="justify-content:center;gap:16px">
-        <span class="av bob" style="background:${A[S.me].bg}">${A[S.me].e}</span>
-        <span class="beat" style="font-size:28px">💗</span>
-        <span class="av bob" style="background:${A[other()].bg};animation-delay:.6s">${A[other()].e}</span>
-      </div>${top}</div>
-    ${pend ? `<div class="card"><h3>有 ${pend} 条申请等你回复 🙏</h3><button onclick="go('req')">去看看</button></div>` : ''}
-    <div class="card"><h3>最新碎碎念 💌</h3>${latest
-      ? `<p class="muted">${latest.from === S.me ? '我' : A[latest.from].n} · ${ago(latest.t)}</p><p style="margin:6px 0 0">${esc(latest.text).slice(0, 60)}</p>`
-      : '<p class="muted">还没有碎碎念</p>'}
-      <div style="margin-top:12px"><button class="soft" onclick="go('notes')">去写一张</button></div></div>
-    <div class="card"><h3>身份与设置（演示用）</h3>
-      <p class="muted">当前是 ${A[S.me].e} ${A[S.me].n}。切换一下，可以看看 TA 那边的样子。</p>
-      <div class="row wrap"><button class="soft" onclick="switchMe()">切换成 ${A[other()].e} ${A[other()].n}</button>
-      <button class="ghostbtn" onclick="resetAll()">清空所有数据</button></div></div>`;
 }
-
-/* ---------- 碎碎念 ---------- */
-function sendNote() {
-  const text = document.getElementById('nt').value.trim();
-  if (!text) return;
-  S.notes.unshift({id: uid(), from: S.me, text, mood, t: Date.now(), read: [S.me]});
-  flash = 'note'; save(); render();
-}
-function notesView() {
-  const unread = new Set(S.notes.filter(n => !n.read.includes(S.me)).map(n => n.id));
-  let changed = false;
-  S.notes.forEach(n => { if (!n.read.includes(S.me)) { n.read.push(S.me); changed = true; } });
-  if (changed) save();
-  const burst = flash === 'note' ? '<span class="burst">💗</span>' : '';
-  flash = null;
-  const list = S.notes.map((n, i) => {
-    const m = n.from === S.me, a = A[n.from];
-    return `<div class="card fly" style="animation-delay:${Math.min(i, 5) * .05}s">
-      <div class="row"><span class="av sm" style="background:${a.bg}">${a.e}</span>
-        <div class="grow"><b>${m ? '我' : a.n}</b> <span class="muted">${ago(n.t)}</span></div>
-        ${unread.has(n.id) ? '<span class="dot"></span>' : ''}<span style="font-size:20px">${n.mood}</span></div>
-      <p style="white-space:pre-wrap;line-height:1.7;margin:10px 0 0">${esc(n.text)}</p>
-      ${m && n.read.includes(other()) ? '<div class="muted" style="text-align:right;font-size:12px">💗 TA 已读</div>' : ''}</div>`;
-  }).join('') || '<p class="muted" style="text-align:center">还没有碎碎念，写下第一张小纸条吧 🌷</p>';
-  return `<div class="card"><h3>写给 ${A[other()].n} 的小纸条</h3>
-      <textarea id="nt" rows="3" placeholder="今天想对 TA 说点什么…"></textarea>
-      <div class="row wrap" style="margin-top:10px;gap:6px">
-        ${['☀️','🌧️','🌙','☁️','🌸'].map(m => `<button class="mood ${mood === m ? 'on' : ''}" onclick="mood='${m}';render()">${m}</button>`).join('')}
-        <span class="grow"></span>${burst}<button onclick="sendNote()">寄出 💌</button></div></div>${list}`;
-}
-
-/* ---------- 相册 ---------- */
-function addPhoto(input) {
-  const f = input.files[0];
-  if (!f) return;
-  const img = new Image(), url = URL.createObjectURL(f);
-  img.onload = () => {
-    const max = 720, s = Math.min(1, max / Math.max(img.width, img.height));
-    const c = document.createElement('canvas');
-    c.width = img.width * s; c.height = img.height * s;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    S.photos.unshift({id: uid(), src: c.toDataURL('image/jpeg', .72), vis: 'both', by: S.me, cap: ''});
-    URL.revokeObjectURL(url); save(); render();
-  };
-  img.src = url;
-}
-function setCap(id, v) {
-  const p = S.photos.find(x => x.id === id);
-  if (p && mine(p)) { p.cap = v; save(); }
-}
-function photosView() {
-  const list = S.photos.filter(seen).map(p => `<div class="cell">
-      <img src="${p.src}" alt="">${visTag('photos', p)}
-      ${mine(p) ? `<input class="cap" style="padding:4px 6px;border-radius:10px;font-size:11px;margin-top:4px" placeholder="写句话…" value="${esc(p.cap)}" onchange="setCap('${p.id}',this.value)">`
-                : (p.cap ? `<div class="cap">${esc(p.cap)}</div>` : '')}
-      </div>`).join('') || '<p class="muted" style="text-align:center">还没有照片，上传第一张吧 📷</p>';
-  return `<div class="card"><h3>上传照片</h3>
-      <input type="file" accept="image/*" onchange="addPhoto(this)">
-      <p class="muted">照片会自动压缩后保存在本机。</p></div>
-    <div class="card"><div class="photos">${list}</div></div>`;
-}
-
-/* ---------- 待办 ---------- */
-function addTodo() {
-  const text = document.getElementById('tt').value.trim();
-  if (!text) return;
-  S.todos.unshift({id: uid(), text, done: false, vis: document.getElementById('tv').value, by: S.me});
-  save(); render();
-}
-function toggleTodo(id) {
-  const t = S.todos.find(x => x.id === id);
-  if (t && seen(t)) { t.done = !t.done; save(); render(); }
-}
-function todoView() {
-  const list = S.todos.filter(seen).map(t => `<div class="row todo ${t.done ? 'done' : ''}" style="padding:10px 0;border-bottom:1px solid #fbe6ee">
-      <span class="check ${t.done ? 'on' : ''}" onclick="toggleTodo('${t.id}')">${t.done ? '✓' : ''}</span>
-      <div class="grow">${esc(t.text)}</div>${visTag('todos', t)}
-      ${mine(t) ? `<button class="ghostbtn" onclick="delItem('todos','${t.id}')">删</button>` : ''}</div>`).join('')
-    || '<p class="muted" style="text-align:center">还没有待办，一起写点想做的事吧 ✨</p>';
-  return `<div class="card"><h3>共同待办</h3>${list}
-      <div class="row wrap" style="margin-top:12px"><input id="tt" placeholder="比如：周末去看海" style="flex:1;min-width:160px">
-      <select id="tv"><option value="both">双方</option><option value="me">仅自己</option></select>
-      <button onclick="addTodo()">添加</button></div></div>`;
-}
-
-/* ---------- 申请 ---------- */
-function sendReq() {
-  const text = document.getElementById('rq').value.trim();
-  if (!text) return;
-  S.reqs.unshift({id: uid(), by: S.me, text, st: 'pending', t: Date.now(), why: ''});
-  save(); render();
-}
-function respond(id, ok) {
-  const r = S.reqs.find(x => x.id === id);
-  if (!r || r.by === S.me || r.st !== 'pending') return;
-  r.st = ok ? 'ok' : 'no';
-  if (!ok) r.why = (document.getElementById('why' + id)?.value || '').trim();
-  if (ok) flash = id;
-  save(); render();
-}
-function finishReq(id) {
-  const r = S.reqs.find(x => x.id === id);
-  if (r && r.by === S.me && r.st === 'ok') { r.st = 'done'; flash = id; save(); render(); }
-}
-function delReq(id) {
-  S.reqs = S.reqs.filter(x => !(x.id === id && x.by === S.me && x.st !== 'pending'));
-  save(); render();
-}
-function reqView() {
-  const cards = S.reqs.map(r => {
-    const incoming = r.by !== S.me, [label, bg, fg] = STATUS[r.st], a = A[r.by];
-    let actions = '';
-    if (incoming && r.st === 'pending') {
-      actions = `<input id="why${r.id}" placeholder="拒绝的话可以写个理由（选填）" style="margin-top:10px;font-size:13px;padding:8px 12px">
-        <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="ghostbtn" onclick="respond('${r.id}',false)">拒绝</button>
-        <button onclick="respond('${r.id}',true)">同意 ✨</button></div>`;
-    } else if (!incoming && r.st === 'ok') {
-      actions = `<div class="row" style="margin-top:10px;justify-content:flex-end"><button class="soft" onclick="finishReq('${r.id}')">做完啦 🎉</button></div>`;
-    } else if (!incoming && (r.st === 'no' || r.st === 'done')) {
-      actions = `<div class="row" style="margin-top:8px;justify-content:flex-end"><button class="ghostbtn" onclick="delReq('${r.id}')">删除</button></div>`;
+async function init() {
+  try {
+    const u = await api.user();
+    if (!u) return renderLogin();
+    ME = u;
+    const m = await api.myCouple();
+    if (!m) return renderPair();
+    CID = m.couple_id;
+    INV = m.couples.invite_code;
+    await loadAll();
+    if (!subbed) {
+      subbed = true;
+      api.subscribe(CID, () => loadAll().then(render));   // 对方有变化，自动刷新
     }
-    return `<div class="card fly">
-      <div class="row"><span class="av sm" style="background:${a.bg}">${a.e}</span>
-        <div class="grow"><b>${incoming ? a.n + ' 申请' : '我的申请'}</b> <span class="muted">${ago(r.t)}</span></div>
-        <span class="pill" style="background:${bg};color:${fg}">${label}</span></div>
-      <p style="line-height:1.7;margin:10px 0 0;white-space:pre-wrap">${esc(r.text)}</p>
-      ${r.st === 'no' && r.why ? `<p class="muted" style="margin:6px 0 0">理由：${esc(r.why)}</p>` : ''}
-      ${flash === r.id ? '<div style="text-align:center"><span class="burst">💖</span></div>' : ''}
-      ${actions}</div>`;
-  }).join('') || '<p class="muted" style="text-align:center">还没有申请。想要什么、想做什么，都可以提出来 🙏</p>';
-  flash = null;
-  return `<div class="card"><h3>提一个申请</h3>
-      <p class="muted">比如：周末想吃火锅、这个月想一起看个电影、能不能今晚早点睡。TA 可以同意或拒绝。</p>
-      <textarea id="rq" rows="2" placeholder="我想申请…"></textarea>
-      <div class="row" style="justify-content:flex-end;margin-top:8px"><button onclick="sendReq()">提交申请 🙏</button></div></div>${cards}`;
-}
-
-/* ---------- 真心话 ---------- */
-function answered() { S.turn = other(); S.qi = Math.floor(Math.random() * QS.length); save(); render(); }
-function skipQ() { S.qi = (S.qi + 1 + Math.floor(Math.random() * (QS.length - 1))) % QS.length; save(); render(); }
-function truthView() {
-  const who = A[S.turn], isMine = S.turn === S.me;
-  return `<div class="card pop" style="text-align:center">
-      <span class="av bob" style="background:${who.bg};margin:0 auto">${who.e}</span>
-      <p class="muted" style="margin:8px 0 0">${isMine ? '轮到你回答' : '轮到 ' + who.n + ' 回答'}</p>
-      <div class="quote flip"><span class="pill" style="background:#ffe2ec;color:#e8738f">真心话</span><p>${QS[S.qi]}</p></div>
-      <div class="row" style="justify-content:center">
-        <button onclick="answered()">我答完啦 ✨</button><button class="soft" onclick="skipQ()">换一题</button></div>
-      <p class="muted" style="margin-top:14px">只说真心话，不绕弯子，也不用勉强 🌙</p></div>`;
+    render();
+  } catch (e) {
+    toast('连接失败：' + e.message);
+  }
 }
 
 /* ---------- 渲染 ---------- */
-const VIEWS = {home: homeView, notes: notesView, photos: photosView, todo: todoView, req: reqView, truth: truthView};
-const TABS = [['home','🏡','首页'], ['notes','💌','碎碎念'], ['photos','📷','相册'], ['todo','✅','待办'], ['req','🙏','申请'], ['truth','💬','真心话']];
 function render() {
-  document.getElementById('title').textContent = S.me ? `${A[S.me].e} 我们 ${A[other()].e}` : '我们的小窝';
-  document.getElementById('main').innerHTML = VIEWS[tab]();
-  const pend = S.me ? pendingIn() : 0;
-  document.getElementById('nav').innerHTML = S.me ? TABS.map(([k, ic, l]) =>
-    `<button class="${k === tab ? 'on' : ''}" onclick="go('${k}')"><span class="ic">${ic}</span>${l}${k === 'req' && pend ? `<span class="badge">${pend}</span>` : ''}</button>`).join('') : '';
+  if (!ME || !CID) return;
+  $('app').innerHTML = VIEWS[tab]();
+  $('nav').innerHTML = TABS.map(([k, ic, l]) =>
+    `<button class="${k === tab ? 'on' : ''}" onclick="go('${k}')"><span class="ic">${ic}</span>${l}</button>`).join('');
 }
-render();
 
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+/* ---------- 碎碎念 ---------- */
+function notesView() {
+  const burst = flash === 'note' ? '<span class="burst">💗</span>' : '';
+  flash = null;
+  const list = D.notes.map(n => {
+    const mine = n.author === ME.id;
+    const read = mine && n.read_by.some(x => x !== ME.id);
+    return `<div class="card fly">
+      <div class="row"><span class="av sm">${animal(n.author)}</span>
+        <div class="grow"><b>${mine ? '我' : 'TA'}</b> <span class="muted">${ago(n.created_at)}</span></div>
+        <span style="font-size:20px">${esc(n.mood || '')}</span></div>
+      <p class="txt">${esc(n.body)}</p>
+      ${read ? '<div class="muted r">💗 TA 已读</div>' : ''}</div>`;
+  }).join('') || '<p class="muted" style="text-align:center">还没有碎碎念，写下第一张小纸条吧 🌷</p>';
+  return `<div class="card">
+    <textarea id="nt" rows="3" placeholder="想对 TA 说点什么…"></textarea>
+    <div class="row" style="flex-wrap:wrap;margin-top:10px">
+      ${['☀️','🌧️','🌙','☁️','🌸'].map(m => `<button class="mood ${mood === m ? 'on' : ''}" onclick="mood='${m}';render()">${m}</button>`).join('')}
+      <span class="grow"></span>${burst}<button onclick="sendNote()">寄出 💌</button></div></div>${list}`;
 }
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
-<script src="api.js"></script>
+async function sendNote() {
+  const t = $('nt').value.trim();
+  if (!t) return;
+  await run(async () => {
+    await api.addNote(CID, t, mood);
+    flash = 'note';
+    await loadAll();
+    render();
+  });
+}
+
+/* ---------- 待办 ---------- */
+function todosView() {
+  const list = D.todos.map(t => `<div class="item row ${t.done ? 'done' : ''}">
+      <span class="check ${t.done ? 'on' : ''}" onclick="toggleTodo('${t.id}', ${t.done})">${t.done ? '✓' : ''}</span>
+      <div class="grow">${esc(t.text)}</div>
+      <span class="tag">${t.visibility === 'both' ? '双方' : '仅自己'}</span>
+      ${t.author === ME.id ? `<button class="ghost" onclick="delTodo('${t.id}')">删</button>` : ''}</div>`).join('')
+    || '<p class="muted" style="text-align:center">还没有待办 ✨</p>';
+  return `<div class="card"><h3>共同待办</h3>${list}
+    <div class="row" style="flex-wrap:wrap;margin-top:12px">
+      <input id="tt" placeholder="比如：周末去看海" style="flex:1;min-width:150px">
+      <select id="tv"><option value="both">双方</option><option value="private">仅自己</option></select>
+      <button onclick="addTodo()">添加</button></div></div>`;
+}
+async function addTodo() {
+  const t = $('tt').value.trim();
+  if (!t) return;
+  await run(async () => { await api.addTodo(CID, t, $('tv').value); await loadAll(); render(); });
+}
+async function toggleTodo(id, done) {
+  await run(async () => { await api.setTodoDone(id, !done); await loadAll(); render(); });
+}
+async function delTodo(id) {
+  await run(async () => { await api.deleteTodo(id); await loadAll(); render(); });
+}
+
+/* ---------- 申请 ---------- */
+function reqsView() {
+  const list = D.reqs.map(r => {
+    const inc = r.author !== ME.id, [lab, bg, fg] = STATUS[r.status];
+    let act = '';
+    if (inc && r.status === 'pending') {
+      act = `<input id="why${r.id}" placeholder="拒绝可以写个理由（选填）" style="margin-top:10px;font-size:13px;padding:8px 12px">
+        <div class="row" style="justify-content:flex-end;margin-top:8px">
+        <button class="ghost" onclick="respond('${r.id}', false)">拒绝</button>
+        <button onclick="respond('${r.id}', true)">同意 ✨</button></div>`;
+    } else if (!inc && r.status === 'ok') {
+      act = `<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="soft" onclick="finish('${r.id}')">做完啦 🎉</button></div>`;
+    }
+    return `<div class="card fly">
+      <div class="row"><span class="av sm">${animal(r.author)}</span>
+        <div class="grow"><b>${inc ? 'TA 的申请' : '我的申请'}</b> <span class="muted">${ago(r.created_at)}</span></div>
+        <span class="pill" style="background:${bg};color:${fg}">${lab}</span></div>
+      <p class="txt">${esc(r.body)}</p>
+      ${r.reason ? `<p class="muted">理由：${esc(r.reason)}</p>` : ''}
+      ${flash === r.id ? '<div style="text-align:center"><span class="burst">💖</span></div>' : ''}
+      ${act}</div>`;
+  }).join('') || '<p class="muted" style="text-align:center">还没有申请，想要什么、想做什么，都可以提出来 🙏</p>';
+  flash = null;
+  return `<div class="card"><h3>提一个申请</h3>
+    <p class="muted">比如：周末想吃火锅。TA 可以同意或拒绝。</p>
+    <textarea id="rq" rows="2" placeholder="我想申请…"></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:8px"><button onclick="sendReq()">提交 🙏</button></div></div>${list}`;
+}
+async function sendReq() {
+  const t = $('rq').value.trim();
+  if (!t) return;
+  await run(async () => { await api.addRequest(CID, t); await loadAll(); render(); });
+}
+async function respond(id, ok) {
+  const why = $('why' + id)?.value.trim() || '';
+  await run(async () => {
+    await api.respondRequest(id, ok, why);
+    flash = ok ? id : null;
+    await loadAll();
+    render();
+  });
+}
+async function finish(id) {
+  await run(async () => { await api.finishRequest(id); flash = id; await loadAll(); render(); });
+}
+
+/* ---------- 真心话（本机版） ---------- */
+function truthView() {
+  return `<div class="card" style="text-align:center">
+    <div class="big bob">💬</div>
+    <p class="muted">只说真心话，不绕弯子 🌙</p>
+    <div class="quote">${QS[qi]}</div>
+    <button onclick="nextQ()">换一题 ✨</button>
+    <p class="muted" style="margin-top:12px">目前题目只在你这台设备上抽取，之后会做成两人同步。</p></div>`;
+}
+function nextQ() { qi = Math.floor(Math.random() * QS.length); render(); }
+
+/* ---------- 我的 ---------- */
+function meView() {
+  return `<div class="card" style="text-align:center">
+    <div class="av bob" style="margin:0 auto">${animal(ME.id)}</div>
+    <p class="muted">${esc(ME.email)}</p></div>
+    <div class="card"><h3>小窝邀请码</h3>
+    <p class="muted">把这个码发给 TA，TA 用自己的邮箱登录后输入即可加入：</p>
+    <p style="font-size:26px;font-weight:800;letter-spacing:3px;color:#e8738f;text-align:center">${INV}</p></div>
+    <div style="text-align:center"><button class="ghost" onclick="signOut()">退出登录</button></div>`;
+}
+
+const VIEWS = {notes: notesView, todos: todosView, reqs: reqsView, truth: truthView, me: meView};
+
+/* ---------- 启动 ---------- */
+sb.auth.onAuthStateChange(event => { if (event === 'SIGNED_IN' && !ME) init(); });
+init();
+</script>
 </body>
 </html>
