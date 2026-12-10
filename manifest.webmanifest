@@ -1,0 +1,16 @@
+{
+  "name": "我们的小窝",
+  "short_name": "小窝",
+  "description": "情侣专属的小窝：碎碎念、相册、待办、申请和真心话",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7ef",
+  "theme_color": "#ff9bb5",
+  "lang": "zh-CN",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
